@@ -4,6 +4,8 @@ import cors from "cors";
 import { env } from "./config/environment";
 import { errorHandler, notFound } from "./middleware/error.middleware";
 import authRoutes from "./modules/auth/auth.routes";
+import adminRoutes from "./modules/transport/admin.routes";
+import transportRoutes from "./modules/transport/transport.routes";
 
 const app = express();
 
@@ -20,6 +22,8 @@ app.get("/api/v1/health", (_req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1", transportRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
