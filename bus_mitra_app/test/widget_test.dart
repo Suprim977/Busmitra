@@ -5,7 +5,10 @@ import 'package:bus_mitra/features/auth/auth_service.dart';
 import 'package:bus_mitra/features/auth/token_storage.dart';
 import 'package:bus_mitra/main.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'fake_transport_repository.dart';
 
 class FakeStorage implements TokenStorage {
   FakeStorage([this.token]);
@@ -55,7 +58,9 @@ Future<void> startApp(
     service: service,
     storage: storage,
   );
-  await tester.pumpWidget(BusMitraApp(auth: auth));
+  await tester.pumpWidget(
+    BusMitraApp(auth: auth, transport: FakeTransportRepository()),
+  );
   await auth.restoreSession();
   await tester.pumpAndSettle();
 }
@@ -68,6 +73,15 @@ Future<void> submitLogin(WidgetTester tester) async {
 }
 
 void main() {
+  // Tests have no location plugin, so act as if location is turned off.
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter.baseflow.com/geolocator'),
+          (call) async => false,
+        );
+  });
+
   testWidgets('logs in, saves the token, then logs out', (tester) async {
     final storage = FakeStorage();
     await startApp(tester, FakeAuthService(), storage);

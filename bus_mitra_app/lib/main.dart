@@ -5,19 +5,21 @@ import 'core/api_client.dart';
 import 'core/app_router.dart';
 import 'features/auth/auth_provider.dart';
 import 'features/auth/auth_service.dart';
+import 'features/transport/transport_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final api = ApiClient();
   final auth = AuthProvider(api: api, service: AuthService(api));
   auth.restoreSession();
-  runApp(BusMitraApp(auth: auth));
+  runApp(BusMitraApp(auth: auth, transport: TransportRepository(api)));
 }
 
 class BusMitraApp extends StatefulWidget {
-  const BusMitraApp({super.key, required this.auth});
+  const BusMitraApp({super.key, required this.auth, required this.transport});
 
   final AuthProvider auth;
+  final TransportRepository transport;
 
   @override
   State<BusMitraApp> createState() => _BusMitraAppState();
@@ -35,10 +37,14 @@ class _BusMitraAppState extends State<BusMitraApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: widget.auth,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: widget.auth),
+        Provider.value(value: widget.transport),
+      ],
       child: MaterialApp.router(
         title: 'BusMitra',
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
           inputDecorationTheme: const InputDecorationTheme(

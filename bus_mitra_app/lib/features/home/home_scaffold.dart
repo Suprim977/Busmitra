@@ -5,10 +5,18 @@ import '../auth/auth_provider.dart';
 
 /// The app bar, greeting and logout button shared by both home screens.
 class HomeScaffold extends StatelessWidget {
-  const HomeScaffold({super.key, required this.title, required this.message});
+  const HomeScaffold({
+    super.key,
+    required this.title,
+    required this.message,
+    this.child,
+  });
 
   final String title;
   final String message;
+
+  /// Fills the space below the greeting.
+  final Widget? child;
 
   @override
   Widget build(BuildContext context) {
@@ -25,19 +33,25 @@ class HomeScaffold extends StatelessWidget {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Namaste, ${auth.user?.fullName ?? ''}',
-              style: Theme.of(context).textTheme.headlineSmall,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Namaste, ${auth.user?.fullName ?? ''}',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 8),
+                Text(message),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(message),
-          ],
-        ),
+          ),
+          if (child case final child?) Expanded(child: child),
+        ],
       ),
     );
   }
