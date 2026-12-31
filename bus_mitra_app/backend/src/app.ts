@@ -7,6 +7,7 @@ import authRoutes from "./modules/auth/auth.routes";
 import adminRoutes from "./modules/transport/admin.routes";
 import transportRoutes from "./modules/transport/transport.routes";
 import recommendationRoutes from "./modules/recommendations/recommendation.routes";
+import tripRoutes from "./modules/trips/trip.routes";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1", transportRoutes);
 app.use("/api/v1", recommendationRoutes);
+app.use("/api/v1", tripRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fake_driver_repository.dart';
 import 'fake_transport_repository.dart';
 
 class FakeStorage implements TokenStorage {
@@ -59,7 +60,7 @@ Future<void> startApp(
     storage: storage,
   );
   await tester.pumpWidget(
-    BusMitraApp(auth: auth, transport: FakeTransportRepository()),
+    BusMitraApp(auth: auth, transport: FakeTransportRepository(), driver: FakeDriverRepository()),
   );
   await auth.restoreSession();
   await tester.pumpAndSettle();
