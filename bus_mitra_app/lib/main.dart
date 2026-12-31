@@ -5,6 +5,7 @@ import 'core/api_client.dart';
 import 'core/app_router.dart';
 import 'features/auth/auth_provider.dart';
 import 'features/auth/auth_service.dart';
+import 'features/driver/driver_repository.dart';
 import 'features/transport/transport_repository.dart';
 
 void main() {
@@ -12,14 +13,24 @@ void main() {
   final api = ApiClient();
   final auth = AuthProvider(api: api, service: AuthService(api));
   auth.restoreSession();
-  runApp(BusMitraApp(auth: auth, transport: TransportRepository(api)));
+  runApp(BusMitraApp(
+    auth: auth,
+    transport: TransportRepository(api),
+    driver: DriverRepository(api),
+  ));
 }
 
 class BusMitraApp extends StatefulWidget {
-  const BusMitraApp({super.key, required this.auth, required this.transport});
+  const BusMitraApp({
+    super.key,
+    required this.auth,
+    required this.transport,
+    required this.driver,
+  });
 
   final AuthProvider auth;
   final TransportRepository transport;
+  final DriverRepository driver;
 
   @override
   State<BusMitraApp> createState() => _BusMitraAppState();
@@ -41,6 +52,7 @@ class _BusMitraAppState extends State<BusMitraApp> {
       providers: [
         ChangeNotifierProvider.value(value: widget.auth),
         Provider.value(value: widget.transport),
+        Provider.value(value: widget.driver),
       ],
       child: MaterialApp.router(
         title: 'BusMitra',

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../driver/driver_dashboard_screen.dart';
 import 'home_scaffold.dart';
 
 class DriverHomeScreen extends StatelessWidget {
@@ -8,6 +9,7 @@ class DriverHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const HomeScaffold(
     title: 'BusMitra Driver',
-    message: 'Your assigned bus and trips will appear here.',
+    message: 'Your assigned bus and trip.',
+    child: DriverDashboardScreen(),
   );
 }
