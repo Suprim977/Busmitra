@@ -2,6 +2,8 @@ import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 import { env } from "./config/environment";
+import { errorHandler, notFound } from "./middleware/error.middleware";
+import authRoutes from "./modules/auth/auth.routes";
 
 const app = express();
 
@@ -16,5 +18,10 @@ app.get("/api/v1/health", (_req, res) => {
     error: null,
   });
 });
+
+app.use("/api/v1/auth", authRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
