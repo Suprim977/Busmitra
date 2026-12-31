@@ -1,4 +1,5 @@
 import 'package:bus_mitra/core/api_client.dart';
+import 'package:bus_mitra/features/search/recommendation_model.dart';
 import 'package:bus_mitra/features/transport/transport_models.dart';
 import 'package:bus_mitra/features/transport/transport_repository.dart';
 
@@ -32,4 +33,12 @@ class FakeTransportRepository implements TransportRepository {
   Future<RouteModel> getRoute(String id) => throw UnimplementedError();
   @override
   Future<List<Bus>> getBuses() => throw UnimplementedError();
+  @override
+  Future<List<RecommendationOption>> getRecommendations({
+    required double originLat,
+    required double originLng,
+    required double destLat,
+    required double destLng,
+  }) =>
+      throw UnimplementedError();
 }

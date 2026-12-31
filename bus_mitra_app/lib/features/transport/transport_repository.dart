@@ -1,4 +1,5 @@
 import '../../core/api_client.dart';
+import '../search/recommendation_model.dart';
 import 'transport_models.dart';
 
 /// Reads stops, routes and buses from the backend.
@@ -31,6 +32,22 @@ class TransportRepository {
   }
 
   Future<List<Bus>> getBuses() => _getList('/buses', 'buses', Bus.fromJson);
+
+  Future<List<RecommendationOption>> getRecommendations({
+    required double originLat,
+    required double originLng,
+    required double destLat,
+    required double destLng,
+  }) async {
+    final data = await _api.post('/routes/recommend', {
+      'origin': {'lat': originLat, 'lng': originLng},
+      'destination': {'lat': destLat, 'lng': destLng},
+    });
+    return [
+      for (final item in data['options'] as List)
+        RecommendationOption.fromJson(item as Map<String, dynamic>),
+    ];
+  }
 
   Future<List<T>> _getList<T>(
     String path,

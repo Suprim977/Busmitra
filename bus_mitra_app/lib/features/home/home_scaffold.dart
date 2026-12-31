@@ -9,11 +9,15 @@ class HomeScaffold extends StatelessWidget {
     super.key,
     required this.title,
     required this.message,
+    this.actions,
     this.child,
   });
 
   final String title;
   final String message;
+
+  /// Extra actions shown in the app bar before the logout button.
+  final List<Widget>? actions;
 
   /// Fills the space below the greeting.
   final Widget? child;
@@ -26,6 +30,7 @@ class HomeScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
         actions: [
+          ...?actions,
           IconButton(
             onPressed: auth.logout,
             icon: const Icon(Icons.logout),
